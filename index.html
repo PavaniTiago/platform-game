@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma - Aventura Épica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="hud">
+            <div class="hud-section">
+                <div class="stat">
+                    <span class="label">HP:</span>
+                    <div class="bar-container">
+                        <div id="health-bar" class="bar"></div>
+                    </div>
+                    <span id="health-text">100/100</span>
+                </div>
+                <div class="stat">
+                    <span class="label">XP:</span>
+                    <div class="bar-container xp-bar">
+                        <div id="xp-bar" class="bar"></div>
+                    </div>
+                    <span id="xp-text">0/100</span>
+                </div>
+            </div>
+
+            <div class="hud-section">
+                <div class="info">Fase: <span id="level">1</span></div>
+                <div class="info">Nível: <span id="player-level">1</span></div>
+                <div class="info">Ouro: <span id="gold">0</span></div>
+            </div>
+        </div>
+
+        <div id="menu-screen" class="screen">
+            <h1>Aventura Épica</h1>
+            <p>Use as setas ← → para mover</p>
+            <p>Use a barra de espaço para pular</p>
+            <p>Pressione X para atacar</p>
+            <button id="start-btn" class="menu-button">Começar Jogo</button>
+            <div class="theme-selector">
+                <button id="day-theme" class="theme-btn active">☀️ Dia</button>
+                <button id="night-theme" class="theme-btn">🌙 Noite</button>
+            </div>
+        </div>
+
+        <div id="level-up-screen" class="screen hidden">
+            <h2>🎉 Level Up!</h2>
+            <p>Você evoluiu para o nível <span id="new-level"></span>!</p>
+            <p>Escolha uma melhoria:</p>
+            <div class="upgrades">
+                <button class="upgrade-btn" data-upgrade="health">❤️ +20 HP Máximo</button>
+                <button class="upgrade-btn" data-upgrade="damage">⚔️ +5 Dano</button>
+                <button class="upgrade-btn" data-upgrade="speed">⚡ +0.5 Velocidade</button>
+            </div>
+        </div>
+
+        <div id="boss-screen" class="screen hidden">
+            <h2>⚠️ BOSS BATTLE!</h2>
+            <p id="boss-name"></p>
+            <button id="fight-btn" class="menu-button">Lutar!</button>
+        </div>
+
+        <div id="victory-screen" class="screen hidden">
+            <h2>🏆 Vitória!</h2>
+            <p>Você derrotou o boss!</p>
+            <div id="treasure-reveal">
+                <h3>💰 Tesouro Encontrado!</h3>
+                <div id="treasure-items"></div>
+            </div>
+            <button id="next-level-btn" class="menu-button">Próxima Fase</button>
+        </div>
+
+        <div id="game-over-screen" class="screen hidden">
+            <h2>💀 Game Over</h2>
+            <p>Você morreu!</p>
+            <p>Fase alcançada: <span id="final-level"></span></p>
+            <p>Ouro coletado: <span id="final-gold"></span></p>
+            <button id="restart-btn" class="menu-button">Recomeçar</button>
+        </div>
+
+        <div id="instructions">
+            <p>← → Mover | ESPAÇO Pular | X Atacar</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
